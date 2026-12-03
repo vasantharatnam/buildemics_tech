@@ -1,26 +1,18 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+:root { font-family: Inter, Arial, sans-serif; color: #252829; background: #f1f5f6; }
+nav { padding: 1rem max(5vw, 1rem); background: #fff; border-bottom: 1px solid #dce0e1; }
+nav a { color: #2f1aa3; font-weight: 750; font-size: 1.4rem; text-decoration: none; }
+.panel { width: min(92%, 43rem); margin: 3rem auto; padding: clamp(1.25rem, 4vw, 2.5rem); background: white; border-radius: 1rem; }
+.panel.narrow { max-width: 28rem; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.2; }
+.panel > * + * { margin-top: 1.25rem; }
+form { display: grid; gap: 1rem; }
+label { display: grid; gap: .35rem; font-weight: 600; }
+input, textarea { width: 100%; border: 1px solid #798281; border-radius: .4rem; padding: .55rem .75rem; font: inherit; font-weight: 400; }
+button, .button { display: inline-block; justify-self: start; background: #5c1fd0; color: white; border-radius: .45rem; padding: .65rem 1rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+a { display: inline-block; color: #5c1fd0; text-decoration: underline; }
+.secondary { background: #f4f2ff; color: #2f1aa3; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+[role=status] { background: #f4f2ff; padding: .7rem; }
+[role=alert] { color: #9e2636; }

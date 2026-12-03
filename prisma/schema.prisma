@@ -8,14 +8,16 @@ datasource db {
 }
 
 model Student {
-  id                     String            @id @default(uuid()) @db.Uuid
-  authUserId             String            @unique @db.Uuid
-  directoryConsent       Boolean           @default(false)
-  isBuildemicsResearcher Boolean           @default(false)
-  createdAt              DateTime          @default(now())
-  updatedAt              DateTime          @updatedAt
+  id                     String              @id @default(uuid()) @db.Uuid
+  authUserId             String              @unique @db.Uuid
+  directoryConsent       Boolean             @default(false)
+  isBuildemicsResearcher Boolean             @default(false)
+  createdAt              DateTime            @default(now())
+  updatedAt              DateTime            @updatedAt
   draft                  ProfileDraft?
   publishedProfile       PublishedProfile?
+  credential             PasswordCredential?
+  sessions               AuthSession[]
 }
 
 model ProfileDraft {
@@ -48,4 +50,21 @@ model PublishedProfile {
   links       Json     @default("[]")
   publishedAt DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model PasswordCredential {
+  studentId    String  @id @db.Uuid
+  student      Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  email        String  @unique
+  passwordHash String
+}
+
+model AuthSession {
+  id        String   @id @default(uuid()) @db.Uuid
+  studentId String   @db.Uuid
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([studentId])
+  @@index([expiresAt])
 }
