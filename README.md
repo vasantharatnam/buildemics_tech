@@ -10,6 +10,7 @@ Install Node.js 24 and start Docker Desktop. From the repository root, run:
 npm ci
 cp .env.example .env
 docker compose up -d --wait
+npx prisma migrate deploy
 npm run dev
 ```
 

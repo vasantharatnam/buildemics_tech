@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student {
+  id                     String            @id @default(uuid()) @db.Uuid
+  authUserId             String            @unique @db.Uuid
+  directoryConsent       Boolean           @default(false)
+  isBuildemicsResearcher Boolean           @default(false)
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+  draft                  ProfileDraft?
+  publishedProfile       PublishedProfile?
+}
+
+model ProfileDraft {
+  studentId String   @id @db.Uuid
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  name      String   @default("")
+  headline  String   @default("")
+  school    String?
+  grade     String?
+  skills    String[] @default([])
+  subjects  String[] @default([])
+  research  Json     @default("[]")
+  projects  Json     @default("[]")
+  links     Json     @default("[]")
+  updatedAt DateTime @updatedAt
+}
+
+model PublishedProfile {
+  studentId   String   @id @db.Uuid
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  slug        String   @unique
+  name        String
+  headline    String
+  school      String?
+  grade       String?
+  skills      String[] @default([])
+  subjects    String[] @default([])
+  research    Json     @default("[]")
+  projects    Json     @default("[]")
+  links       Json     @default("[]")
+  publishedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

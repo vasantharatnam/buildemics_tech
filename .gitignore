@@ -43,3 +43,6 @@ next-env.d.ts
 # Local environment and shareable template
 .env*
 !.env.example
+
+
+/src/generated/prisma/
